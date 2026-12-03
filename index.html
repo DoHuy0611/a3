@@ -47,7 +47,7 @@ h1{font-family:'Pacifico',cursive;font-weight:400;font-size:clamp(1.9rem,5.4vw,3
   text-shadow:2px 2px 0 #b8321f,0 0 22px rgba(246,196,83,.55);margin-top:6px}
 .sub{font-size:.8rem;color:var(--teal);letter-spacing:.14em;margin-top:2px}
 
-svg.tree{width:min(400px,88%);height:auto;margin:6px auto 0;display:block;overflow:visible}
+svg.tree{width:min(560px,98%);height:auto;margin:6px auto 0;display:block;overflow:visible}
 #whole{transform-box:fill-box;transform-origin:50% 100%;animation:wind 5.5s ease-in-out infinite alternate}
 @keyframes wind{from{transform:rotate(calc(-1.1deg*var(--k)))}to{transform:rotate(calc(1.3deg*var(--k)))}}
 .tier{transform-box:fill-box;transform-origin:50% 0;animation:sway 3.8s ease-in-out infinite alternate}
@@ -96,6 +96,17 @@ body.recv .wrap{grid-template-columns:1fr;max-width:540px}
 body.recv form{display:none}
 .cta{display:none;padding:14px;border-radius:999px;text-align:center;text-decoration:none;font-weight:600;color:#fff;background:linear-gradient(135deg,#f05a3c,#c42b1c);box-shadow:0 5px 0 #8f1d12,0 10px 22px rgba(228,71,47,.45)}
 body.recv .cta{display:block}
+
+.santa{transform-box:fill-box;transform-origin:50% 100%;animation:bob 3.2s ease-in-out infinite alternate}
+@keyframes bob{from{transform:rotate(calc(-1.4deg*var(--k)))}to{transform:rotate(calc(1.4deg*var(--k)))}}
+.wave{transform-box:fill-box;transform-origin:50% 100%;animation:wave .85s ease-in-out infinite alternate}
+@keyframes wave{from{transform:rotate(calc(-24deg*var(--k)))}to{transform:rotate(calc(24deg*var(--k)))}}
+.hoho{transform-box:fill-box;transform-origin:50% 100%;animation:pop 2.4s ease-in-out infinite}
+@keyframes pop{0%,100%{transform:scale(.9);opacity:.75}40%,70%{transform:scale(1);opacity:1}}
+.nod{transform-box:fill-box;transform-origin:70% 100%;animation:nod 2.2s ease-in-out infinite alternate}
+@keyframes nod{from{transform:rotate(calc(-7deg*var(--k)))}to{transform:rotate(calc(6deg*var(--k)))}}
+.wag{transform-box:fill-box;transform-origin:0 100%;animation:wag .5s ease-in-out infinite alternate}
+@keyframes wag{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
 </style>
 </head>
 <body>
@@ -107,7 +118,7 @@ body.recv .cta{display:block}
     <h1>Giáng Sinh An Lành</h1>
     <div class="sub">MERRY CHRISTMAS</div>
 
-    <svg class="tree" id="tree" viewBox="0 0 360 410" aria-hidden="true"></svg>
+    <svg class="tree" id="tree" viewBox="-100 0 560 410" aria-hidden="true"></svg>
 
     <div class="msg" id="preview" aria-live="polite"></div>
     <div class="from" id="fromPreview"></div>
@@ -157,7 +168,7 @@ body.recv .cta{display:block}
   let h = '<defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3cc27c"/><stop offset="1" stop-color="#0d5a45"/></linearGradient>'
         + '<linearGradient id="tk" x1="0" x2="1"><stop offset="0" stop-color="#5a2f14"/><stop offset=".5" stop-color="#9a5c2a"/><stop offset="1" stop-color="#5a2f14"/></linearGradient></defs>';
 
-  h += '<ellipse cx="180" cy="398" rx="170" ry="13" fill="#fbf0d6" opacity=".92"/>';
+  h += '<ellipse cx="180" cy="398" rx="272" ry="13" fill="#fbf0d6" opacity=".92"/>';
   h += '<g id="whole"><rect x="166" y="330" width="28" height="60" rx="4" fill="url(#tk)"/>';
 
   const frond = (x,y,ang,len,col) =>
@@ -212,6 +223,40 @@ body.recv .cta{display:block}
     h += g;
   }
   h += '</g>';
+
+  /* ông già Noel đang vẫy tay */
+  h += `<g transform="translate(-45 0)"><g class="santa">
+    <path d="M-26 380h22v10q0 4-4 4h-18q-4 0-4-4z" fill="#2b1b17"/><path d="M4 380h22v10q0 4-4 4h-18q-4 0-4-4z" fill="#2b1b17"/>
+    <rect x="-24" y="350" width="20" height="32" rx="4" fill="#c42b1c"/><rect x="4" y="350" width="20" height="32" rx="4" fill="#c42b1c"/>
+    <path d="M-32 352Q-36 312 -22 300Q0 292 22 300Q36 312 32 352Z" fill="#e4472f"/>
+    <rect x="-34" y="346" width="68" height="10" rx="5" fill="#fbf0d6"/><rect x="-3.5" y="300" width="7" height="46" fill="#fbf0d6"/>
+    <rect x="-33" y="328" width="66" height="8" fill="#2b1b17"/><rect x="-6" y="326" width="12" height="12" rx="2" fill="#f6c453"/><rect x="-3" y="329" width="6" height="6" fill="#2b1b17"/>
+    <path d="M-26 306Q-40 322 -36 344" stroke="#e4472f" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="-36" cy="348" r="6" fill="#fbf0d6"/>
+    <circle cx="0" cy="284" r="15" fill="#f9c9a0"/><circle cx="-8" cy="288" r="3.2" fill="#f08aa0" opacity=".6"/><circle cx="8" cy="288" r="3.2" fill="#f08aa0" opacity=".6"/>
+    <circle cx="-5.5" cy="281" r="1.6" fill="#2b1b17"/><circle cx="5.5" cy="281" r="1.6" fill="#2b1b17"/><circle cx="0" cy="285" r="3" fill="#f08aa0"/>
+    <path d="M-15 286Q-18 312 0 316Q18 312 15 286Q8 296 0 294Q-8 296 -15 286Z" fill="#fbf0d6"/>
+    <path d="M-10 289Q-5 284 0 289Q5 284 10 289Q5 294 0 291Q-5 294 -10 289Z" fill="#fff"/>
+    <path d="M-16 276Q-14 250 6 246Q18 244 22 262Q10 258 16 276Z" fill="#e4472f"/><rect x="-18" y="271" width="36" height="9" rx="4.5" fill="#fbf0d6"/><circle cx="22" cy="262" r="6" fill="#fbf0d6"/>
+    <g transform="translate(24 308) rotate(40)"><g class="wave"><rect x="-5" y="-36" width="10" height="38" rx="5" fill="#e4472f"/><rect x="-5.5" y="-30" width="11" height="4" fill="#fbf0d6"/><circle cx="0" cy="-39" r="6.5" fill="#fbf0d6"/></g></g>
+  </g>
+  <g class="hoho"><rect x="-46" y="204" width="92" height="30" rx="10" fill="#fbf0d6"/><path d="M-6 233L2 244L8 233Z" fill="#fbf0d6"/>
+  <text x="0" y="224" text-anchor="middle" font-family="Pacifico,cursive" font-size="15" fill="#b8321f">Ho ho ho!</text></g></g>`;
+
+  /* tuần lộc mũi đỏ */
+  h += `<g transform="translate(392 0)">
+    <g class="wag"><circle cx="40" cy="338" r="5" fill="#fbf0d6"/></g>
+    <rect x="-22" y="352" width="6" height="36" fill="#9a5f2e"/><rect x="-12" y="352" width="6" height="36" fill="#b9783f"/><rect x="14" y="352" width="6" height="36" fill="#9a5f2e"/><rect x="24" y="352" width="6" height="36" fill="#b9783f"/>
+    <rect x="-22" y="386" width="6" height="7" fill="#2b1b17"/><rect x="-12" y="386" width="6" height="7" fill="#2b1b17"/><rect x="14" y="386" width="6" height="7" fill="#2b1b17"/><rect x="24" y="386" width="6" height="7" fill="#2b1b17"/>
+    <ellipse cx="6" cy="344" rx="36" ry="19" fill="#b9783f"/><ellipse cx="2" cy="352" rx="24" ry="9" fill="#e0b27a" opacity=".7"/>
+    <g class="nod">
+      <path d="M-22 336Q-30 318 -36 302L-22 296Q-12 316 -6 332Z" fill="#b9783f"/>
+      <path d="M-38 284Q-40 262 -30 250M-36 270Q-26 266 -22 256M-34 262Q-44 258 -46 248" stroke="#6b4423" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="-30" cy="285" rx="4" ry="8" fill="#9a5f2e" transform="rotate(30 -30 285)"/>
+      <ellipse cx="-42" cy="294" rx="15" ry="11" fill="#b9783f" transform="rotate(-20 -42 294)"/><ellipse cx="-54" cy="299" rx="7" ry="5.5" fill="#e0b27a"/>
+      <circle cx="-44" cy="291" r="1.8" fill="#2b1b17"/>
+      <circle class="b" cx="-60" cy="298" r="4.4" fill="#ff3b30" style="--t:1.4s;filter:drop-shadow(0 0 6px #ff3b30) drop-shadow(0 0 12px #ff3b30)"/>
+      <path d="M-30 312Q-18 322 -8 316L-6 326Q-18 332 -32 322Z" fill="#3cb8b2"/><circle cx="-24" cy="326" r="3.5" fill="#f6c453"/>
+    </g></g>`;
 
   /* quà dưới gốc cây */
   const gift = (x,y,w,hh,c,r) => `<g><rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="3" fill="${c}"/><rect x="${x+w/2-3}" y="${y}" width="6" height="${hh}" fill="${r}"/><rect x="${x}" y="${y+hh/2-3}" width="${w}" height="6" fill="${r}"/><path d="M${x+w/2} ${y}q-12-14-14-4q2 8 14 4q12 4 14-4q-2-10-14 4z" fill="${r}"/></g>`;
